@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00b893",
+                        "warning": "#fab1a0",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#2d3436",
+                        "charcoal": "#2d3436",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "3xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #2d3436;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-charcoal min-h-screen flex flex-col font-display">
+    <!-- Header Navigation -->
+    <header class="flex items-center bg-white border-b border-gray-100 p-4 sticky top-0 z-10">
+        <div class="flex items-center gap-3">
+            <div class="p-2 bg-primary/10 rounded-lg text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">DataSense AI</h1>
+        </div>
+        <div class="ml-auto flex items-center gap-4">
+            <button class="p-2 text-charcoal/60 hover:text-charcoal transition-colors">
+                <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div class="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+                <img alt="User Profile" data-alt="Abstract circular user avatar with mint colors"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2LvYhkfK8BjcvB1a9VXCQAhZLXQCpYTPdxXZpYJ_eeaBVmGtP1yIaPogy4cbu2gR1eJ26QH3-4FE069vzzHmyiEjGswhbMZLFLvCX-2uXPC1uikEQmWIxFeGKAJPn3Ir6fv1T6UsSLu7f844WuYIChvVUrLlgcYLUGcY5c-AL26zsTk8jNHUzSynu4wwDm5_j3uOZIMsWY21a8bf_GJN8SudCJb5RQccMOMZxJUlrS_iyiwgqBzIG74wo9yIoxMSqvdu4nQtJimyK" />
+            </div>
+        </div>
+    </header>
+    <main class="flex-1 max-w-4xl mx-auto w-full p-4 md:p-8 space-y-8">
+        <!-- Page Title & File Info -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="text-primary font-semibold text-sm uppercase tracking-wider mb-1">Analysis Complete</p>
+                <h2 class="text-3xl font-bold">CSV Analysis Results</h2>
+                <div class="flex items-center gap-2 mt-2 text-charcoal/60">
+                    <span class="material-symbols-outlined text-sm">description</span>
+                    <span class="text-sm">{{ file_name }}</span>
+                </div>
+            </div>
+            <button
+                class="bg-primary text-white px-6 py-2.5 rounded-lg font-bold flex items-center gap-2 hover:bg-opacity-90 transition-all shadow-sm">
+                <span class="material-symbols-outlined text-[20px]">download</span>
+                Export Report
+            </button>
+        </div>
+        <!-- Metrics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Health Score Card -->
+            <div
+                class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center justify-center text-center relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <span class="material-symbols-outlined text-6xl">favorite</span>
+                </div>
+                <p class="text-sm font-medium text-charcoal/60 mb-2">Health Score</p>
+                <div class="text-5xl font-bold text-primary mb-1">{{ health_score }}<span
+                        class="text-xl text-charcoal/40">/100</span>
+                </div>
+                <div
+                    class="flex items-center gap-1 text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full">
+                    <span class="material-symbols-outlined text-xs">trending_up</span>
+                    +2.4%
+                </div>
+            </div>
+            <!-- Total Rows Card -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
+                <div class="flex justify-between items-start mb-4">
+                    <p class="text-sm font-medium text-charcoal/60">Total Rows</p>
+                    <span class="material-symbols-outlined text-primary">database</span>
+                </div>
+                <div class="text-3xl font-bold">{{ total_rows }}</div>
+                <p class="text-xs text-charcoal/40 mt-auto">Processed in 1.2s</p>
+            </div>
+            <!-- Duplicate Count Card (Warning Color) -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col">
+                <div class="flex justify-between items-start mb-4">
+                    <p class="text-sm font-medium text-charcoal/60">Duplicate Count</p>
+                    <span class="material-symbols-outlined text-warning">content_copy</span>
+                </div>
+                <div class="text-3xl font-bold text-charcoal">{{ duplicate_count }}</div>
+                <div class="flex items-center gap-1 text-xs font-semibold text-warning mt-auto">
+                    <span class="material-symbols-outlined text-xs">priority_high</span>
+                    Action recommended
+                </div>
+            </div>
+        </div>
+        <!-- Secondary Metrics Row -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Null Percentage (Progress Ring) -->
+            <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex items-center gap-8">
+                <div class="relative flex items-center justify-center">
+                    <svg class="w-24 h-24">
+                        <circle class="text-gray-100" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor"
+                            stroke-width="8"></circle>
+                        <circle class="text-warning progress-ring-circle" cx="48" cy="48" fill="transparent" r="40"
+                            stroke="currentColor" stroke-dasharray="251.2"
+                            stroke-dashoffset="{{ 251.2 * (1 - (overall_null_percentage / 100.0)) }}"
+                            stroke-linecap="round" stroke-width="8"></circle>
+                    </svg>
+                    <span class="absolute text-xl font-bold text-charcoal">{{ overall_null_percentage }}%</span>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Null Percentage</h3>
+                    <p class="text-sm text-charcoal/60 leading-relaxed">We found missing values in <strong>{{ " and
+                            ".join(columns_with_nulls) if columns_with_nulls else "no" }}</strong>
+                        columns. These may affect statistical accuracy.</p>
+                </div>
+            </div>
+            <!-- Improve Data Quality Toggle Section -->
+            <div
+                class="bg-primary/5 border-2 border-dashed border-primary/30 p-8 rounded-3xl flex flex-col justify-center gap-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-bold text-lg text-charcoal">Improve Data Quality?</h3>
+                        <p class="text-sm text-charcoal/60">Auto-fix nulls and remove duplicates</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input class="sr-only peer" type="checkbox" value="" />
+                        <div
+                            class="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-primary">
+                        </div>
+                    </label>
+                </div>
+                <form action="/clean/{{ file_name }}" method="POST">
+                    <button type="submit"
+                        class="bg-primary text-white font-bold py-3 px-6 rounded-xl shadow-md shadow-primary/20 hover:scale-[1.01] transition-transform w-full">
+                        Run Auto-Refine
+                    </button>
+                </form>
+            </div>
+        </div>
+        <!-- Detailed Insights Section -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-4 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center">
+                <h3 class="font-bold">Column Health Breakdown</h3>
+                <span class="text-xs text-charcoal/40 font-medium">{{ total_columns }} Columns Total</span>
+            </div>
+            <div class="divide-y divide-gray-100 max-h-[400px] overflow-y-auto">
+                {% for col_name, info in column_health.items() %}
+                <div class="p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        {% if info.null_percentage > 0 %}
+                        <span class="material-symbols-outlined text-warning">error</span>
+                        {% else %}
+                        <span class="material-symbols-outlined text-primary">check_circle</span>
+                        {% endif %}
+                        <span class="font-medium truncate max-w-[200px]" title="{{ col_name }}">{{ col_name }}</span>
+                    </div>
+                    {% if info.null_percentage > 0 %}
+                    <span class="text-sm text-warning font-medium">{{ "%.1f"|format(info.null_percentage) }}%
+                        Null</span>
+                    {% else %}
+                    <span class="text-sm text-charcoal/40">100% Valid</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="sticky bottom-0 bg-white border-t border-gray-100 px-6 py-2 pb-6 flex justify-between items-center z-10">
+        <a class="flex flex-col items-center gap-1 text-primary" href="#">
+            <span class="material-symbols-outlined filled">dashboard</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Dashboard</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-charcoal/40 hover:text-primary transition-colors" href="/home">
+            <span class="material-symbols-outlined">folder</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Files</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-charcoal/40 hover:text-primary transition-colors" href="#">
+            <span class="material-symbols-outlined">history</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">History</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-charcoal/40 hover:text-primary transition-colors" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-bold uppercase tracking-tighter">Settings</span>
+        </a>
+    </nav>
+</body>
+
+</html>
